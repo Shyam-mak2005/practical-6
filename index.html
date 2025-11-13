@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loader, Gallery & Flex Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+
+    h2 {
+      text-align: center;
+      margin: 30px 0 20px;
+      color: #333;
+    }
+
+    /* ------------------- a. Bouncing Loader ------------------- */
+    .loader-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 200px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin-bottom: 40px;
+    }
+
+    .loader {
+      display: flex;
+      gap: 10px;
+    }
+
+    .dot {
+      width: 15px;
+      height: 15px;
+      background: #3498db;
+      border-radius: 50%;
+      animation: bounce 0.6s infinite alternate;
+    }
+
+    .dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-20px); }
+    }
+
+    /* ------------------- b. Photo Gallery ------------------- */
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin-bottom: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery img {
+      width: 200px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+    }
+
+    .gallery img:hover { transform: scale(1.05); }
+
+    /* Celebration emoji animation */
+    .emoji {
+      position: absolute;
+      font-size: 24px;
+      animation: floatUp 1s ease forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(-60px) scale(1.5); }
+    }
+
+    /* ------------------- c. Flex Properties ------------------- */
+    .flex-container {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 15px;
+      width: 100%;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .box {
+      flex: 1;
+      padding: 20px;
+      text-align: center;
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+    }
+
+    .box1 { background: #e74c3c; flex: 1; }
+    .box2 { background: #3498db; flex: 2; }
+    .box3 { background: #2ecc71; flex: 1; }
+  </style>
+</head>
+<body>
+  <!-- Section A -->
+  <h2>a. Bouncing Loader</h2>
+  <div class="loader-section">
+    <div class="loader">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+
+  <!-- Section B -->
+  <h2>b. Photo Gallery with Flex</h2>
+  <div class="gallery">
+    <img src="https://picsum.photos/300/200?random=1" alt="Photo 1">
+    <img src="https://picsum.photos/300/200?random=2" alt="Photo 2">
+    <img src="https://picsum.photos/300/200?random=3" alt="Photo 3">
+    <img src="https://picsum.photos/300/200?random=4" alt="Photo 4">
+    <img src="https://picsum.photos/300/200?random=5" alt="Photo 5">
+    <img src="https://picsum.photos/300/200?random=6" alt="Photo 6">
+  </div>
+
+  <!-- Section C -->
+  <h2>c. Flex Properties Example</h2>
+  <div class="flex-container">
+    <div class="box box1">Box 1</div>
+    <div class="box box2">Box 2</div>
+    <div class="box box3">Box 3</div>
+  </div>
+
+  <!-- Preload multiple funny sounds -->
+  <audio id="sound1" src="https://www.myinstants.com/media/sounds/pop.mp3"></audio>
+  <audio id="sound2" src="https://www.myinstants.com/media/sounds/vine-boom.mp3"></audio>
+  <audio id="sound3" src="https://www.myinstants.com/media/sounds/cartoon-slip.mp3"></audio>
+  <audio id="sound4" src="https://www.myinstants.com/media/sounds/trololol.mp3"></audio>
+
+<script>
+  const gallery = document.querySelector(".gallery");
+  const sounds = [
+    document.getElementById("sound1"),
+    document.getElementById("sound2"),
+    document.getElementById("sound3"),
+    document.getElementById("sound4")
+  ];
+  const emojis = ["🎉", "✨", "🎊", "🥳", "💥", "🔥", "🌟"];
+
+  let soundQueue = [...sounds]; // copy of sounds
+
+  function getNextSound() {
+    if (soundQueue.length === 0) {
+      // refill (reshuffle)
+      soundQueue = [...sounds];
+    }
+    // take one sound randomly from the queue
+    const index = Math.floor(Math.random() * soundQueue.length);
+    return soundQueue.splice(index, 1)[0];
+  }
+
+  gallery.querySelectorAll("img").forEach(img => {
+    img.addEventListener("click", (e) => {
+      // Play next different sound
+      let sound = getNextSound();
+      sound.currentTime = 0;
+      sound.play();
+
+      // Burst multiple emojis
+      for (let i = 0; i < 5; i++) {
+        const emoji = document.createElement("span");
+        emoji.classList.add("emoji");
+        emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        
+        // Random offset around click
+        emoji.style.left = e.pageX - gallery.offsetLeft + (Math.random() * 40 - 20) + "px";
+        emoji.style.top = e.pageY - gallery.offsetTop + (Math.random() * 20 - 10) + "px";
+
+        gallery.appendChild(emoji);
+
+        // Remove after animation
+        setTimeout(() => emoji.remove(), 1000);
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
